@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { ResumeData, emptyResume } from "@/types/resume";
 import { PersonalInfoForm } from "@/components/resume/PersonalInfoForm";
 import { ExperienceForm } from "@/components/resume/ExperienceForm";
@@ -6,11 +6,36 @@ import { EducationForm } from "@/components/resume/EducationForm";
 import { SkillsForm } from "@/components/resume/SkillsForm";
 import { ResumePreview } from "@/components/resume/ResumePreview";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { User, Briefcase, GraduationCap, Sparkles, FileText } from "lucide-react";
+import { User, Briefcase, GraduationCap, Sparkles, FileText, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import html2canvas from "html2canvas-pro";
+import jsPDF from "jspdf";
 
 const Index = () => {
   const [resume, setResume] = useState<ResumeData>(emptyResume);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [downloading, setDownloading] = useState(false);
 
+  const handleDownloadPDF = async () => {
+    if (!previewRef.current) return;
+    setDownloading(true);
+    try {
+      const canvas = await html2canvas(previewRef.current, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+      });
+      const imgData = canvas.toDataURL("image/png");
+      const pdf = new jsPDF("p", "in", "letter");
+      const pdfWidth = 8.5;
+      const pdfHeight = 11;
+      pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+      const name = resume.personal.fullName || "resume";
+      pdf.save(`${name.replace(/\s+/g, "_")}.pdf`);
+    } finally {
+      setDownloading(false);
+    }
+  };
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -64,8 +89,14 @@ const Index = () => {
 
           {/* Preview */}
           <div className="lg:sticky lg:top-8">
-            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">Live Preview</p>
-            <ResumePreview data={resume} />
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Live Preview</p>
+              <Button size="sm" variant="outline" onClick={handleDownloadPDF} disabled={downloading} className="gap-1.5">
+                <Download className="w-3.5 h-3.5" />
+                {downloading ? "Exporting…" : "Download PDF"}
+              </Button>
+            </div>
+            <ResumePreview data={resume} previewRef={previewRef} />
           </div>
         </div>
       </main>

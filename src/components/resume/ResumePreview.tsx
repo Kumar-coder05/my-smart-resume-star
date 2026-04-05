@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin, Globe, Linkedin } from "lucide-react";
 
 interface Props {
   data: ResumeData;
+  previewRef?: React.Ref<HTMLDivElement>;
 }
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
@@ -22,7 +23,7 @@ const ContactItem = ({ icon: Icon, value }: { icon: any; value: string }) => {
   );
 };
 
-export const ResumePreview = ({ data }: Props) => {
+export const ResumePreview = ({ data, previewRef }: Props) => {
   const { personal, experiences, education, skills } = data;
   const hasContent = personal.fullName || experiences.length > 0 || education.length > 0 || skills.length > 0;
 
@@ -38,7 +39,7 @@ export const ResumePreview = ({ data }: Props) => {
   }
 
   return (
-    <div className="resume-paper w-full aspect-[8.5/11] rounded-lg overflow-hidden">
+    <div ref={previewRef} className="resume-paper w-full aspect-[8.5/11] rounded-lg overflow-hidden">
       <div className="p-8 h-full overflow-auto text-resume-body" style={{ fontSize: "10px", lineHeight: "1.5" }}>
         {/* Header */}
         <div className="text-center mb-5">
