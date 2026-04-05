@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin, Globe, Linkedin } from "lucide-react";
 
 interface Props {
   data: ResumeData;
+  previewRef?: React.Ref<HTMLDivElement>;
 }
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (

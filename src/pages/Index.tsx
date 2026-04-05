@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { ResumeData, emptyResume } from "@/types/resume";
 import { PersonalInfoForm } from "@/components/resume/PersonalInfoForm";
 import { ExperienceForm } from "@/components/resume/ExperienceForm";
@@ -6,7 +6,10 @@ import { EducationForm } from "@/components/resume/EducationForm";
 import { SkillsForm } from "@/components/resume/SkillsForm";
 import { ResumePreview } from "@/components/resume/ResumePreview";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { User, Briefcase, GraduationCap, Sparkles, FileText } from "lucide-react";
+import { User, Briefcase, GraduationCap, Sparkles, FileText, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import html2canvas from "html2canvas-pro";
+import jsPDF from "jspdf";
 
 const Index = () => {
   const [resume, setResume] = useState<ResumeData>(emptyResume);
