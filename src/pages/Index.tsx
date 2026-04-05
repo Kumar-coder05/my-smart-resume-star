@@ -20,12 +20,10 @@ const Index = () => {
     if (!previewRef.current) return;
     setDownloading(true);
     try {
-      const canvas = await html2canvas(previewRef.current, {
-        scale: 2,
-        useCORS: true,
+      const imgData = await toPng(previewRef.current, {
+        pixelRatio: 2,
         backgroundColor: "#ffffff",
       });
-      const imgData = canvas.toDataURL("image/png");
       const pdf = new jsPDF("p", "in", "letter");
       const pdfWidth = 8.5;
       const pdfHeight = 11;
