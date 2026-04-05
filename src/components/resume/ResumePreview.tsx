@@ -39,7 +39,7 @@ export const ResumePreview = ({ data, previewRef }: Props) => {
   }
 
   return (
-    <div className="resume-paper w-full aspect-[8.5/11] rounded-lg overflow-hidden">
+    <div ref={previewRef} className="resume-paper w-full aspect-[8.5/11] rounded-lg overflow-hidden">
       <div className="p-8 h-full overflow-auto text-resume-body" style={{ fontSize: "10px", lineHeight: "1.5" }}>
         {/* Header */}
         <div className="text-center mb-5">

@@ -89,8 +89,14 @@ const Index = () => {
 
           {/* Preview */}
           <div className="lg:sticky lg:top-8">
-            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">Live Preview</p>
-            <ResumePreview data={resume} />
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Live Preview</p>
+              <Button size="sm" variant="outline" onClick={handleDownloadPDF} disabled={downloading} className="gap-1.5">
+                <Download className="w-3.5 h-3.5" />
+                {downloading ? "Exporting…" : "Download PDF"}
+              </Button>
+            </div>
+            <ResumePreview data={resume} previewRef={previewRef} />
           </div>
         </div>
       </main>
