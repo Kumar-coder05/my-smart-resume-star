@@ -13,7 +13,29 @@ import jsPDF from "jspdf";
 
 const Index = () => {
   const [resume, setResume] = useState<ResumeData>(emptyResume);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [downloading, setDownloading] = useState(false);
 
+  const handleDownloadPDF = async () => {
+    if (!previewRef.current) return;
+    setDownloading(true);
+    try {
+      const canvas = await html2canvas(previewRef.current, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+      });
+      const imgData = canvas.toDataURL("image/png");
+      const pdf = new jsPDF("p", "in", "letter");
+      const pdfWidth = 8.5;
+      const pdfHeight = 11;
+      pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+      const name = resume.personal.fullName || "resume";
+      pdf.save(`${name.replace(/\s+/g, "_")}.pdf`);
+    } finally {
+      setDownloading(false);
+    }
+  };
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}

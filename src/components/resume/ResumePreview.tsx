@@ -23,7 +23,7 @@ const ContactItem = ({ icon: Icon, value }: { icon: any; value: string }) => {
   );
 };
 
-export const ResumePreview = ({ data }: Props) => {
+export const ResumePreview = ({ data, previewRef }: Props) => {
   const { personal, experiences, education, skills } = data;
   const hasContent = personal.fullName || experiences.length > 0 || education.length > 0 || skills.length > 0;
 
